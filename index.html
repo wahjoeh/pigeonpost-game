@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff4e6">
+<meta name="description" content="Pigeon Post — a cozy English game for Indonesian high-school students (SMA): personal letters, emails, postcards and cards. Inspect, deliver, mend and write letters on Lumi Island.">
+<title>Pigeon Post · Personal Letters</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%95%8A%EF%B8%8F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-season="spring">
+<div id="app">
+  <section id="screen-title" class="screen active"></section>
+  <section id="screen-hub" class="screen"></section>
+  <section id="screen-play" class="screen">
+    <header id="hud">
+      <div class="hud-l"><button id="hud-exit" class="hbtn" title="Back to the village">&#10094;</button><div id="hud-day"></div></div>
+      <div id="hud-track"></div>
+      <div class="hud-r">
+        <span id="hud-coins" title="Coins earned today">🪙 0</span>
+        <span id="hud-score" title="Your score so far">0%</span>
+        <button id="hud-book" class="hbtn" title="Handbook">&#128214;</button>
+        <button id="hud-tr" class="hbtn tr-btn" title="Show Indonesian translations">ID</button>
+        <button id="hud-sound" class="hbtn" title="Sound">&#128266;</button>
+      </div>
+    </header>
+    <main id="stage"></main>
+  </section>
+  <section id="screen-rush" class="screen"></section>
+</div>
+<div id="modal" class="hidden"><div class="modal-card"></div></div>
+<div id="vw-pop" class="hidden"></div>
+<div id="toasts"></div>
+
+<script src="js/core.js?v=1"></script>
+<script src="js/data.js?v=1"></script>
+<script src="js/seasons/spring.js?v=1"></script>
+<script src="js/seasons/summer.js?v=1"></script>
+<script src="js/seasons/autumn.js?v=1"></script>
+<script src="js/seasons/winter.js?v=1"></script>
+<script src="js/ui.js?v=1"></script>
+<script src="js/village.js?v=1"></script>
+<script src="js/mech-inspect.js?v=1"></script>
+<script src="js/mech-anatomy.js?v=1"></script>
+<script src="js/mech-deliver.js?v=1"></script>
+<script src="js/mech-mend.js?v=1"></script>
+<script src="js/mech-voice.js?v=1"></script>
+<script src="js/mech-write.js?v=1"></script>
+<script src="js/arcade.js?v=1"></script>
+<script src="js/main.js?v=1"></script>
+</body>
+</html>
