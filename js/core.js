@@ -227,7 +227,7 @@ const Rich = {
       const key = key0.trim().toLowerCase();
       const seen = Save.data.words[key] ? ' seen' : '';
       return `<span class="vw${seen}" data-vw="${esc(key)}">${shown}</span>`;
-    }).replace(/\n/g, '<br>');
+    }).replace(/&lt;(\/?)b&gt;/g, '<$1b>').replace(/\n/g, '<br>');
   },
-  plain(text) { return String(text).replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g, '$1'); },
+  plain(text) { return String(text).replace(/<\/?b>/g, '').replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g, '$1'); },
 };
