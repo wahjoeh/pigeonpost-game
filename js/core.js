@@ -179,8 +179,13 @@ const Voice = {
   },
   say(text, { rate = 0.92, gender = 'f', pitch = 1, onend = null } = {}) {
     if (!this.ok) { if (onend) onend(); return false; }
-    speechSynthesis.cancel();
+    this._endClip();
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
     const clean = Rich.plain(text).replace(/<[^>]+>/g, '').replace(/%%/g, '').replace(/[{}]/g, '');
+    let fired = false;
+    const end = () => { if (fired) return; fired = true; if (this._kend === end) this._kend = null; if (onend) onend(); };
+    if (window.KVoice && KVoice.play(clean, { gender, rate, onend: end })) { this._kend = end; return true; }
+    if (!('speechSynthesis' in window)) { if (onend) onend(); return false; }
     const u = new SpeechSynthesisUtterance(clean);
     const v = this.find(gender);
     if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
@@ -189,8 +194,11 @@ const Voice = {
     speechSynthesis.speak(u);
     return true;
   },
-  stop() { if ('speechSynthesis' in window) speechSynthesis.cancel(); },
-  get ok() { return 'speechSynthesis' in window && Save.data.settings.voice; },
+  // onend of the Kokoro clip still playing: fired on stop / next line, as speechSynthesis.cancel() does
+  _kend: null,
+  _endClip() { const f = this._kend; this._kend = null; if (window.KVoice) KVoice.stop(); if (f) f(); },
+  stop() { this._endClip(); if ('speechSynthesis' in window) speechSynthesis.cancel(); },
+  get ok() { return ('speechSynthesis' in window || !!window.KVoice) && Save.data.settings.voice; },
 };
 if ('speechSynthesis' in window) { Voice.load(); speechSynthesis.onvoiceschanged = () => Voice.load(); }
 
